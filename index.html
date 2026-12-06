@@ -1235,6 +1235,17 @@ function unpackPosisiClient(rawVal) {
       }
     }
 
+    function renderParagrafTerpisah(rawText, kelasBaris = "leading-snug") {
+  const clean = String(rawText || "").replace(/\r\n/g, "\n").trim();
+  if (!clean) return "";
+
+  return clean
+    .split("\n")
+    .map(l => l.trim())
+    .filter(l => l.length > 0)
+    .map(line => `<div class="${kelasBaris}">${line}</div>`)
+    .join("");
+}
     function renderCurrentQuestion() {
       const idx = APP_STATE.exam.currentIndex;
       const q = APP_STATE.exam.soal[idx];
@@ -1260,15 +1271,19 @@ function unpackPosisiClient(rawVal) {
 
       // Pernyataan atas jelas (tidak diburamkan) dengan batas luar + tombol perataan kiri/tengah/kanan
       const atasHtml = q.pernyataan_atas
-  ? `<div class="p-3 sm:p-4 bg-white rounded-xl border border-slate-300 shadow-2xs">
-       <div class="text-slate-900 font-medium text-xs sm:text-sm md:text-base leading-relaxed ${atasAlignCls}">${q.pernyataan_atas}</div>
+  ? `<div class="p-3 sm:p-3.5 bg-white rounded-xl border border-slate-300 shadow-2xs">
+       <div class="text-slate-900 font-normal text-xs sm:text-sm md:text-base ${atasAlignCls}">
+         ${renderParagrafTerpisah(q.pernyataan_atas, "leading-snug")}
+       </div>
      </div>`
   : "";
 
       // Pernyataan bawah jelas dengan batas luar + tombol perataan kiri/tengah/kanan
       const bawahHtml = `
-  <div class="p-3 sm:p-4 bg-white rounded-xl border border-slate-300 shadow-2xs">
-    <div class="text-slate-900 font-semibold text-sm sm:text-base md:text-[17px] leading-relaxed ${bawahAlignCls}">${q.pernyataan_bawah}</div>
+  <div class="p-3 sm:p-3.5 bg-white rounded-xl border border-slate-300 shadow-2xs">
+    <div class="text-slate-900 font-semibold text-sm sm:text-base md:text-[17px] ${bawahAlignCls}">
+      ${renderParagrafTerpisah(q.pernyataan_bawah, "leading-snug")}
+    </div>
   </div>
 `;
 
