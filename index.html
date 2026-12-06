@@ -54,7 +54,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 42px;
+      height: 44px;
       z-index: 40;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(8px);
@@ -63,18 +63,63 @@
       align-items: center;
       justify-content: center;
     }
+    .main-wrapper {
+      padding-top: 72px;
+      padding-bottom: 56px;
+      min-height: 100vh;
+    }
+    @media (min-width: 768px) {
+      .main-wrapper {
+        padding-top: 86px;
+        padding-bottom: 68px;
+      }
+    }
+    .main-wrapper.has-fixed-subnav {
+      padding-top: 124px;
+    }
+    @media (min-width: 768px) {
+      .main-wrapper.has-fixed-subnav {
+        padding-top: 136px;
+      }
+    }
+    .main-wrapper.exam-mode-pad {
+      padding-top: 74px;
+      padding-bottom: 92px;
+    }
+    @media (min-width: 768px) {
+      .main-wrapper.exam-mode-pad {
+        padding-top: 82px;
+        padding-bottom: 76px;
+      }
+    }
+    .floating-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .floating-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px -10px rgba(79, 70, 229, 0.12);
+    }
+    .align-btn.active-align {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
     @media (max-width: 640px) {
-  input,
-  select,
-  textarea,
-  button {
-    font-size: 16px !important;
-  }
-  .fixed-footer {
-    height: 46px;
-    font-size: 12px;
-  }
-}
+      input,
+      select,
+      textarea,
+      button {
+        font-size: 16px !important;
+      }
+      .fixed-footer {
+        height: 48px;
+        font-size: 12px;
+      }
+    }
     .main-wrapper {
       padding-top: 76px;
       padding-bottom: 64px;
@@ -167,47 +212,47 @@
   <main id="mainWrapper" class="main-wrapper flex-grow container mx-auto px-3 sm:px-5 md:px-8 max-w-7xl">
 
     <!-- VIEW 1: HALAMAN UTAMA (LOGIN SISWA) -->
-    <section id="viewLanding" class="min-h-[calc(100vh-112px)] flex items-center justify-center py-4 sm:py-8">
-  <div class="w-full max-w-md sm:max-w-lg mx-auto">
-    <div class="floating-card p-6 sm:p-8 relative overflow-hidden">
-      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500"></div>
-      <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-3 shadow-inner">
-          <i class="fa-solid fa-graduation-cap"></i>
+    <section id="viewLanding" class="min-h-[calc(100vh-128px)] flex items-center justify-center py-4 sm:py-8">
+      <div class="w-full max-w-md sm:max-w-lg mx-auto">
+        <div class="floating-card p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500"></div>
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 mx-auto bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-3 shadow-inner">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">Login Peserta Ujian</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan NISN dan Token untuk memulai ujian</p>
+          </div>
+
+          <form onsubmit="handleSiswaLogin(event)" class="space-y-4 sm:space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nomor Induk Siswa Nasional (NISN)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-id-card"></i>
+                </span>
+                <input type="text" id="inputNisn" required placeholder="Contoh: 0123456789" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-semibold text-slate-800 transition">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Token Ujian</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-key"></i>
+                </span>
+                <input type="text" id="inputToken" required placeholder="Masukkan Token dari Pengawas" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-bold uppercase tracking-widest text-indigo-700 transition">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 text-sm sm:text-base mt-2">
+              <span>MULAI UJIAN SEKARANG</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
         </div>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">Login Peserta Ujian</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan NISN dan Token untuk memulai ujian</p>
       </div>
-
-      <form onsubmit="handleSiswaLogin(event)" class="space-y-4 sm:space-y-5">
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nomor Induk Siswa Nasional (NISN)</label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-              <i class="fa-solid fa-id-card"></i>
-            </span>
-            <input type="text" id="inputNisn" required placeholder="Contoh: 0123456789" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-semibold text-slate-800 transition">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Token Ujian</label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-              <i class="fa-solid fa-key"></i>
-            </span>
-            <input type="text" id="inputToken" required placeholder="Masukkan Token dari Pengawas" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-bold uppercase tracking-widest text-indigo-700 transition">
-          </div>
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 text-sm sm:text-base mt-2">
-          <span>MULAI UJIAN SEKARANG</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </form>
-    </div>
-  </div>
-</section>
+    </section>
 
     <!-- VIEW 2: RUANG UJIAN SISWA -->
     <section id="viewExam" class="hidden space-y-3 sm:space-y-4">
